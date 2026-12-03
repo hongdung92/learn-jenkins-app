@@ -82,15 +82,15 @@ pipeline {
         }
       }
     }
-    environment {
-        CI_ENVIRONMENT_URL = 'STAGING_URL_TO_BE_SET'
-    }
     stage('Deploy Staging') {
       agent {
         docker {
           image 'mcr.microsoft.com/playwright:v1.64.1-noble'
           reuseNode true
         }
+      }
+      environment {
+        CI_ENVIRONMENT_URL = 'STAGING_URL_TO_BE_SET'
       }
       steps {
         sh '''
