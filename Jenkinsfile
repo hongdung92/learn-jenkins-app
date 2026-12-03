@@ -86,7 +86,7 @@ pipeline {
     stage('Deploy Staging') {
       agent {
         docker {
-          image 'node:18-alpine'
+          image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
           reuseNode true
         }
       }
@@ -97,28 +97,7 @@ pipeline {
           echo "Deploy to staging. Site ID: $NETLIFY_SITE_ID"
           node_modules/.bin/netlify status
           node_modules/.bin/netlify deploy --dir=build --json --no-build > deploy_output.json
-        '''
-        script {
-          env.STAGING_URL = sh(script: "node_modules/.bin/node-jq -r '.deploy_url' deploy_output.json", returnStdout: true).trim()
-        }
-      }
-    }
-
-    stage('E2E Staging') {
-      agent {
-        docker {
-          image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
-          reuseNode true
-        }
-      }
-      environment {
-        CI_ENVIRONMENT_URL = "${env.STAGING_URL}"
-      }
-      steps {
-        sh '''
-          npm install serve
-          node_modules/.bin/serve -s build &
-          sleep 10
+          CI_ENVIRONMENT_URL=$(node_modules/.bin/node-jq -r '.deploy_url' deploy_output.json)
           npx playwright test --reporter=html
         '''
       }
@@ -165,7 +144,7 @@ pipeline {
           echo "Deploy to production. Site ID: $NETLIFY_SITE_ID"
           node_modules/.bin/netlify status
           node_modules/.bin/netlify deploy --dir=build --prod --no-build
-          
+
           npx playwright test --reporter=html
         '''
       }
