@@ -129,7 +129,7 @@ pipeline {
     stage('Deploy prod') {
       agent {
         docker {
-          image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+          image 'mcr.microsoft.com/playwright:v1.64.1-noble'
           reuseNode true
         }
       }
