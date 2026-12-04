@@ -2,8 +2,9 @@ pipeline {
   agent any
 
   environment {
-    NETLIFY_SITE_ID = '76e5336a-79e8-411c-a508-fba5bc294e50'
+    NETLIFY_SITE_ID = '055c390f-8dab-42e7-9e66-c491c56ab401'
     NETLIFY_AUTH_TOKEN = credentials('netlify-token')
+    REACT_APP_VERSION = "1.0.$BUILD_ID"
   }
 
   stages {
@@ -136,7 +137,7 @@ pipeline {
         }
       }
       environment {
-        CI_ENVIRONMENT_URL = 'https://wondrous-speculoos-0fd96c.netlify.app/'
+        CI_ENVIRONMENT_URL = 'https://velvety-pudding-1ca7b8.netlify.app/'
       }
       steps {
         sh '''
