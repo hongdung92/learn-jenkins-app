@@ -2,7 +2,7 @@ pipeline {
   agent any
 
   environment {
-    NETLIFY_SITE_ID = '055c390f-8dab-42e7-9e66-c491c56ab401'
+    NETLIFY_SITE_ID = '6d3b0b2e-d9c8-4202-98c2-8ccefee49c67'
     NETLIFY_AUTH_TOKEN = credentials('netlify-token')
     REACT_APP_VERSION = "1.0.$BUILD_ID"
   }
@@ -137,7 +137,7 @@ pipeline {
         }
       }
       environment {
-        CI_ENVIRONMENT_URL = 'https://velvety-pudding-1ca7b8.netlify.app/'
+        CI_ENVIRONMENT_URL = 'https://sensational-croissant-fcc2ab.netlify.app/'
       }
       steps {
         sh '''
