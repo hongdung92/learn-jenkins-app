@@ -3,7 +3,7 @@ pipeline {
 
   environment {
     NETLIFY_SITE_ID = '6d3b0b2e-d9c8-4202-98c2-8ccefee49c67'
-    NETLIFY_AUTH_TOKEN = credentials('netlify-token')
+    NETLIFY_AUTH_TOKEN = credentials('netlify-token_v2')
     REACT_APP_VERSION = "1.0.$BUILD_ID"
   }
 
