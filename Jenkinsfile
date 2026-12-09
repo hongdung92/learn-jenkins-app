@@ -8,12 +8,6 @@ pipeline {
   }
 
   stages {
-    stage('Docker') {
-      steps {
-        sh 'docker build -t my-playwright .'
-      }
-    }
-
     stage('Build') {
       agent {
         docker {
@@ -59,14 +53,13 @@ pipeline {
         stage('E2E') {
           agent {
             docker {
-              image 'mcr.microsoft.com/playwright:v1.64.1-noble'
+              image 'my-playwright'
               reuseNode true
             }
           }
           steps {
             sh '''
-              npm install serve
-              node_modules/.bin/serve -s build &
+              serve -s build &
               sleep 10
               npx playwright test --reporter=html
             '''
